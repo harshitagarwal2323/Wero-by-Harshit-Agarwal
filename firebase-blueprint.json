@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "CivicIssue": {
+      "title": "CivicIssue",
+      "description": "A reported community civic issue",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique ticket ID" },
+        "title": { "type": "string", "description": "Short summary of the issue" },
+        "category": { "type": "string", "description": "Civic issue category (Pothole/Road, Streetlight, Water, etc.)" },
+        "status": { "type": "string", "description": "Current status (reported, forwarded, in-progress, resolved, reopened)" },
+        "location": { "type": "string", "description": "Human readable address or description" },
+        "pincode": { "type": "string", "description": "Zip/pincode of the location" },
+        "city": { "type": "string", "description": "City name" },
+        "state": { "type": "string", "description": "State name" },
+        "lat": { "type": "number", "description": "Latitude coordinate" },
+        "lng": { "type": "number", "description": "Longitude coordinate" },
+        "confirmedCount": { "type": "number", "description": "Count of citizens confirming this issue" },
+        "reportedAt": { "type": "string", "description": "Timestamp or time ago string" },
+        "description": { "type": "string", "description": "Detailed description of the problem" },
+        "assignedAuthority": { "type": "string", "description": "The public department assigned to resolve this" },
+        "photoName": { "type": "string", "description": "Filename of optional uploaded photo" },
+        "photoPreview": { "type": "string", "description": "Optional base64 preview or placeholder URL" },
+        "photoUrl": { "type": "string", "description": "Optional public URL of uploaded photo" },
+        "userConfirmed": { "type": "boolean", "description": "True if current user upvoted/confirmed" },
+        "updates": {
+          "type": "array",
+          "description": "Historical resolution updates made by authorities",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "status": { "type": "string" },
+              "description": { "type": "string" },
+              "updatedAt": { "type": "string" },
+              "proofPhotoUrl": { "type": "string" },
+              "delayReason": { "type": "string" }
+            },
+            "required": ["id", "status", "description", "updatedAt"]
+          }
+        }
+      },
+      "required": ["id", "title", "category", "status", "location", "city", "state", "description"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Public advisory or civic warning",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique notice ID" },
+        "title": { "type": "string", "description": "Headline of notice" },
+        "authority": { "type": "string", "description": "Issuing public body" },
+        "date": { "type": "string", "description": "Date of publishing" },
+        "expiryDate": { "type": "string", "description": "Timestamp when the notice expires" },
+        "content": { "type": "string", "description": "Detailed description of the warning/advisory" },
+        "urgency": { "type": "string", "description": "Urgency levels (low, medium, high)" },
+        "city": { "type": "string", "description": "Target city" },
+        "active": { "type": "boolean", "description": "Whether the warning is active" }
+      },
+      "required": ["id", "title", "authority", "date", "content", "city"]
+    }
+  },
+  "firestore": {
+    "issues/{issueId}": {
+      "schema": "CivicIssue",
+      "description": "Collection of community complaints"
+    },
+    "notices/{noticeId}": {
+      "schema": "Notice",
+      "description": "Collection of public advisories"
+    }
+  }
+}

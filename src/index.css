@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Brand colors matching the gorgeous vintage/civic mockup theme */
+  --color-brand-primary: #9e3926;        /* Deep wine-red/terracotta */
+  --color-brand-primary-light: #b84b36;  /* Lighter terracota-red */
+  --color-brand-accent-copper: #b46a48;  /* Gorgeous copper-tan from mockup */
+  --color-brand-accent-copper-light: #ca7e59;
+  --color-brand-accent-coral: #ca4e38;   /* Warm coral red accent */
+  --color-brand-accent: #e3c393;         /* Warm wheat/golden text accent */
+  --color-brand-dark-slate: #1e2b32;     /* Header dark-slate-blue/charcoal */
+  --color-brand-card-border: #ebdcb9;    /* Warm beige border for cards */
+  
+  /* Civic status colors */
+  --color-status-reported: #546a76;  /* slate-blue */
+  --color-status-forwarded: #3c7fa8; /* beautiful denim-blue */
+  --color-status-progress: #c68231;  /* dark warm amber */
+  --color-status-resolved: #36826d;  /* soft dark teal/forest-green */
+  --color-status-reopened: #b03838;  /* crimson red */
+  
+  --color-bg-neutral: #f4edd9; /* The gorgeous warm cream / high-end paper canvas background */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-neutral);
+  color: #21313a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom fine-tuned typography styles for a highly crafted print feel */
+.text-serif-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.text-mono-status {
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
